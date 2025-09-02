@@ -1,0 +1,27 @@
+Options +FollowSymLinks
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R,L]
+
+
+RewriteBase /Johan/brindavan/brindavan-02-12-2024/
+
+RewriteCond %{REQUEST_URI} "/adminln/"
+RewriteRule (.*) $1 [L]
+
+RewriteCond %{THE_REQUEST} ^.*/index\.php
+RewriteRule ^(.*)index.php$ $1 [R=301,L]
+RewriteRule ^(.*)index/$ $1 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^blog\/([^\/]+)/$  blog-details.php?slug_url=$1 [L]
+RewriteRule ^blog\/([0-9])/$  blog.php?page=$1 [L]
+
+
+#RewriteCond %{REQUEST_FILENAME} !-f
+
+#RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+
+ErrorDocument 404 /Johan/brindavan/brindavan-02-12-2024/404.php
+
